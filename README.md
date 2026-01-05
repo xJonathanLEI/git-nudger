@@ -8,7 +8,7 @@ The user would first specify a repository to be worked on, as well as a time ran
 
 The tool then works by creating a new orphaned branch and "cherry-picking" all commits in chronological order.
 
-For each commit picked, it resets to the point before the commit (usually `HEAD^`), then it calculates the new commit time and author time:
+For each commit picked, it calculates the new commit time and author time:
 
 1. Adjust the **original** commit and author timestamps by adding the accumulated nudge (explained later) so far
 2. Check if both timestamps fall into the time range when converted to UTC
@@ -16,7 +16,7 @@ For each commit picked, it resets to the point before the commit (usually `HEAD^
    - align the author to the committer so they're now both equal (including time, name, and email). Now see if the new timestamp is compliant. If so they're now final; otherwise
    - increase this timestamp by 10-minute "nudges" until it falls in range. This now-compliant timstamp is final. Add the nudges necessary to the accumulated nudge.
 
-Once the tool has the final new timestamps, it uses this information to stage and commit the changes by injecting `GIT_AUTHOR_XXX` and `GIT_COMMITTER_XXX` environment variables for the `git commit` command.
+Once the tool has the final new timestamps, it uses this information to amend the commit by injecting `GIT_AUTHOR_XXX` and `GIT_COMMITTER_XXX` environment variables for the `git commit --amend` command.
 
 This process continues until the new branch contains all the commits found in the original branch.
 
